@@ -1,0 +1,11 @@
+name = "synoptic"
+version = "0.1.0"
+defaultTargets = ["SynopticProofs"]
+
+# The proofs in proof/ as one Lake library, so other repos can `require` them
+# (bounded-systems/colors imports Contrast). Core Lean only. Module names are
+# unchanged: `import Contrast`, `import Proof`, ...
+[[lean_lib]]
+name = "SynopticProofs"
+srcDir = "proof"
+roots = ["Contrast", "Claims", "Merkle", "Proof"]
