@@ -22,11 +22,15 @@ once, every site updates — derive, not copy.
     "website":  { "dist": "dist" } } }
 ```
 
+The package is not published. Clone this repository next to the site, then run
+from the site:
+
 ```sh
-npx @bounded-systems/synoptic validate            # report
-npx @bounded-systems/synoptic validate --strict   # fail CI
+node ../synoptic/validate.mjs            # report
+node ../synoptic/validate.mjs --strict   # fail CI
 ```
 
-The engine ORCHESTRATES; it never re-implements a gate. Sites stay thin — content
+The engine runs conformance-kit's gates, and ships four checks of its own: secret
+scan, coverage, contrast and reflow. Sites stay thin — content
 + config. `bounded.tools` and `bdelanghe/site` consume the same engine, so neither
 one's quirks drive the checks.
