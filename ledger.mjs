@@ -39,6 +39,10 @@ for (const [claim, g] of Object.entries(model)) {
     if (t.grounds !== "digest" && !t.source) laundered.push({ claim, why: `grounds "${t.grounds}" with no source — unverifiable` });
   } else if (t.grounds === "signed-axiom") {
     axioms.push({ claim, kind: "signed axiom", terminus: t.claim });
+  } else if (t.grounds === "cycle") {
+    // a `derived` chain that loops back never reaches a ground: it is an unsigned axiom, laundered
+    axioms.push({ claim, kind: "assertion", terminus: t.claim, where: "cycle" });
+    laundered.push({ claim, why: `labelled derivable but its "from" chain is a cycle through "${t.claim}" — never grounded` });
   } else {
     // terminus is a bare assertion — this is an axiom no matter how many hops
     axioms.push({ claim, kind: "assertion", terminus: t.claim, where: t.where });
