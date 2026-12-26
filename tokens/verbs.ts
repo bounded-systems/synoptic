@@ -145,7 +145,7 @@ export function deriveRoot(fluid = true): z.infer<typeof RootFontSize> {
   if (!fluid) {
     return { $type: "root-font-size", $css: "medium", $floor: rem(1), $fluid: false, $description: "Root = the CSS keyword `medium` — the user's default font-size, and the anchor of the absolute-size keyword scale. Every rem floats on it; resizes with the user (1.4.4) by construction." };
   }
-  return { $type: "root-font-size", $css: `clamp(\${ROOT_FONT.floorRem}rem, \${ROOT_FONT.baseRem}rem + \${ROOT_FONT.slopeVw}vw, \${ROOT_FONT.ceilRem}rem)`, $floor: rem(ROOT_FONT.floorRem), $cap: rem(ROOT_FONT.ceilRem), $fluid: true, $description: "Root = clamp(1rem, 0.5rem + 0.5vw, 1.25rem) — a CSSMathClamp. Fluid with the viewport, but FLOORED at the user's 1rem (respects Resize 1.4.4) and capped at 1.25rem. Half the preferred term is rem, so it also scales with the user's own font-size setting." };
+  return { $type: "root-font-size", $css: `clamp(${ROOT_FONT.floorRem}rem, ${ROOT_FONT.baseRem}rem + ${ROOT_FONT.slopeVw}vw, ${ROOT_FONT.ceilRem}rem)`, $floor: rem(ROOT_FONT.floorRem), $cap: rem(ROOT_FONT.ceilRem), $fluid: true, $description: "Root = clamp(1rem, 0.5rem + 0.5vw, 1.25rem) — a CSSMathClamp. Fluid with the viewport, but FLOORED at the user's 1rem (respects Resize 1.4.4) and capped at 1.25rem. Half the preferred term is rem, so it also scales with the user's own font-size setting." };
 }
 
 /** LAYER: number — a unitless ratio (line-height, scale ratio). The 1.5 line-height floor is AAA. */
