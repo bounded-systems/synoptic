@@ -22,15 +22,19 @@ once, every site updates — derive, not copy.
     "website":  { "dist": "dist" } } }
 ```
 
-The package is not published. Clone this repository next to the site, then run
-from the site:
+The package is not published. Clone this repository and
+[conformance-kit](https://github.com/bounded-systems/conformance-kit) next to the
+site, then run from the site:
 
 ```sh
+(cd ../conformance-kit && npm install)
+export CK_GATES="$PWD/../conformance-kit/gates"
 node ../synoptic/validate.mjs            # report
 node ../synoptic/validate.mjs --strict   # fail CI
 ```
 
-The engine runs conformance-kit's gates, and ships four checks of its own: secret
-scan, coverage, contrast and reflow. Sites stay thin — content
+`validate.mjs` runs conformance-kit's gates. Other checks are separate scripts in
+this repository, such as `secret-scan.mjs`, `coverage.mjs`, `contrast.mjs` and
+`reflow.mjs`. Sites stay thin — content
 + config. `bounded.tools` and `bdelanghe/site` consume the same engine, so neither
 one's quirks drive the checks.
