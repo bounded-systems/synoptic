@@ -8,18 +8,18 @@ Playwright/Chromium. One engine, one browser, built and pinned like everything e
 - **The kit already supports it.** `axe-gate.mjs` takes `$AXE_RUNNER=tezcatl`; it
   injects `axe.min.js` into a tezcatl-rendered page (`$AXE_TEZCATL_WAIT` ms to
   settle). Chromium/Playwright is only the fallback default.
-- **tezcatl is WebKit + macOS-native**, so browser gates run on a **macOS runner**
-  with the flake in scope:
+- **tezcatl is WebKit + macOS-native**, so browser gates run on a **Mac of your own**
+  with the flake in scope. Hosted Macs are not used, and a self-hosted runner must
+  never run a public repo's pull requests:
   ```yaml
-  runs-on: macos-14
+  runs-on: [self-hosted, macOS, ARM64]
   steps:
     - uses: DeterminateSystems/nix-installer-action
     - run: nix run github:bdelanghe/tezcatl-flake -- --version   # provision tezcatl
     - run: AXE_RUNNER=tezcatl node .conformance-kit/gates/axe-gate.mjs dist
   ```
-- **In `site-ci.yml`** this is a `browser: true` path: a separate macOS job that
-  provisions tezcatl and runs the browser gates the config declares, so the site
-  still just configures — the engine owns the WebKit provisioning.
+- **In `site-ci.yml`** the `browser: true` path stops with an error: it has no Mac to
+  run on. Until it has one, run the browser gates on a Mac yourself, as above.
 
 Why WebKit and not Chromium: it's the org's own renderer (auditable, pinned via the
 flake's lock), it matches Safari/WebKit reality, and it keeps the toolchain Nix-pure
