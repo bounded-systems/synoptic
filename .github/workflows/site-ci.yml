@@ -33,20 +33,14 @@ jobs:
       - name: validate (all declared gates)
         run: CK_GATES="$PWD/.conformance-kit/gates" node .synoptic/validate.mjs
 
+  # The browser gates need WebKit on a Mac (BROWSER.md). Hosted Macs are not used, so asking for them stops here.
   browser:
     if: ${{ inputs.browser }}
-    runs-on: macos-14
-    permissions:
-      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4
-        with: { repository: bounded-systems/conformance-kit, ref: "${{ inputs.kit-ref }}", path: .conformance-kit, persist-credentials: false }
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with: { node-version: "${{ inputs.node-version }}" }
-      - run: npm ci
-      - run: npm --prefix .conformance-kit ci --omit=dev || npm --prefix .conformance-kit install --omit=dev
-      - run: ${{ inputs.build-command }}
-      - uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v12
-      - name: browser gates on WebKit (tezcatl)
-        run: for g in ${{ inputs.browser-gates }}; do AXE_RUNNER=tezcatl nix shell github:bdelanghe/tezcatl-flake -c node ".conformance-kit/gates/$g" dist; done
+      - name: Stop
+        run: |
+          echo "::error::The browser gates did not run. They need WebKit on a Mac, and hosted Macs are not used. Take out 'browser: true' and run them on a Mac of your own; synoptic's BROWSER.md says how."
+          exit 1
