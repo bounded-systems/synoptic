@@ -8,8 +8,11 @@ once, every site updates — derive, not copy.
 
 ```
 0 proof   1 tokens   2 json-ld   3 markdown   4 website
-          grounding  shacl       prose+scope  axe/structure
+          grounding  shacl       prose+scope  axe
 ```
+
+`validate.mjs` runs layers 1 to 4. Their config keys are `tokens`, `jsonld`, `markdown`
+and `website`. The website layer runs axe unless the config lists other `gates`.
 
 ## Use (from a site)
 
@@ -30,8 +33,11 @@ site, then run from the site:
 (cd ../conformance-kit && npm install)
 export CK_GATES="$PWD/../conformance-kit/gates"
 node ../synoptic/validate.mjs            # report
-node ../synoptic/validate.mjs --strict   # fail CI
+node ../synoptic/validate.mjs --strict   # exit 1 when a gate fails
 ```
+
+A layer that is not in the config, or a gate that is not in the kit, is printed as
+skipped and does not fail the run.
 
 `validate.mjs` runs conformance-kit's gates. Other checks are separate scripts in
 this repository, such as `secret-scan.mjs`, `coverage.mjs`, `contrast.mjs` and
